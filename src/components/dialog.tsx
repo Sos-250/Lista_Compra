@@ -69,7 +69,7 @@ export function DialogHost() {
 
 const styles = StyleSheet.create({
   center: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24 },
-  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(8,16,10,0.55)' },
+  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(24,17,8,0.55)' },
   box: { width: '100%', maxWidth: 380, borderRadius: 24, padding: 22, gap: 8 },
   buttons: { flexDirection: 'row', gap: 10, marginTop: 12 },
 });

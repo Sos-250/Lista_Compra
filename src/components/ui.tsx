@@ -15,7 +15,7 @@ import {
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Icon, type IconName } from './icon';
-import { display, leaf, useTheme, type Tint } from './theme';
+import { display, toast, useTheme, type Tint } from './theme';
 
 const kinds = StyleSheet.create({
   title: { fontFamily: display, fontSize: 32, lineHeight: 36 },
@@ -38,7 +38,7 @@ export function Txt({
 /** Coloured top of every screen. */
 export function Header({
   title,
-  tint = leaf,
+  tint = toast,
   back,
   actions,
   children,

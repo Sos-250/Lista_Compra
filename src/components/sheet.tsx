@@ -45,7 +45,7 @@ export function Sheet({
 
 const styles = StyleSheet.create({
   fill: { flex: 1, justifyContent: 'flex-end' },
-  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(8,16,10,0.55)' },
+  backdrop: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(24,17,8,0.55)' },
   panel: {
     width: '100%',
     maxWidth: 640,

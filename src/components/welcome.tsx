@@ -6,12 +6,12 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { signInWithGoogle } from '@/lib/auth';
 import { showError } from './dialog';
 import { GoogleLogo, Icon } from './icon';
-import { display, leaf } from './theme';
+import { display, toast } from './theme';
 import { Txt } from './ui';
 
 const sample = [
-  { name: 'Tomates', done: true, turn: '-3deg', color: '#FF9C86' },
-  { name: 'Limones', done: true, turn: '1.5deg', color: '#FFD84D' },
+  { name: 'Tomates', done: true, turn: '-3deg', color: '#D9AE86' },
+  { name: 'Limones', done: true, turn: '1.5deg', color: '#E8D5AC' },
   { name: 'Galletas, las de la foto', done: false, turn: '-1deg', color: '#FFFFFF' },
 ];
 
@@ -37,10 +37,10 @@ export function Welcome() {
         <View style={s.notes} aria-hidden accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
           {sample.map((n) => (
             <View key={n.name} style={[s.note, { backgroundColor: n.color, transform: [{ rotate: n.turn }] }]}>
-              <View style={[s.box, n.done && { backgroundColor: '#16261B' }]}>
+              <View style={[s.box, n.done && { backgroundColor: '#2E2418' }]}>
                 {n.done && <Icon name="check" color={n.color} size={20} />}
               </View>
-              <Txt kind="heading" color="#16261B" style={n.done && { textDecorationLine: 'line-through' }}>
+              <Txt kind="heading" color="#2E2418" style={n.done && { textDecorationLine: 'line-through' }}>
                 {n.name}
               </Txt>
             </View>
@@ -50,7 +50,7 @@ export function Welcome() {
           <Txt color="#FFFFFF" accessibilityRole="header" style={s.title}>
             Lista de la compra
           </Txt>
-          <Txt color="#DDEFD9" style={{ fontSize: 18, lineHeight: 25 }}>
+          <Txt color="#F3E8D2" style={{ fontSize: 18, lineHeight: 25 }}>
             La misma lista para toda la casa. Lo que uno añade, lo ve quien está en el súper.
           </Txt>
           <Pressable
@@ -59,7 +59,7 @@ export function Welcome() {
             disabled={busy}
             style={({ pressed }) => [s.google, { opacity: busy || pressed ? 0.7 : 1 }]}>
             <GoogleLogo />
-            <Txt kind="strong" color="#16261B">
+            <Txt kind="strong" color="#2E2418">
               Entrar con Google
             </Txt>
           </Pressable>
@@ -70,7 +70,7 @@ export function Welcome() {
 }
 
 const s = StyleSheet.create({
-  page: { flex: 1, backgroundColor: leaf.bg, paddingHorizontal: 24 },
+  page: { flex: 1, backgroundColor: toast.bg, paddingHorizontal: 24 },
   column: { flex: 1, width: '100%', maxWidth: 440, alignSelf: 'center', justifyContent: 'space-between' },
   notes: { flex: 1, justifyContent: 'center', gap: 12 },
   note: { flexDirection: 'row', alignItems: 'center', gap: 14, borderRadius: 20, padding: 18 },
@@ -79,7 +79,7 @@ const s = StyleSheet.create({
     height: 30,
     borderRadius: 10,
     borderWidth: 2,
-    borderColor: '#16261B',
+    borderColor: '#2E2418',
     alignItems: 'center',
     justifyContent: 'center',
   },
