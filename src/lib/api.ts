@@ -26,6 +26,7 @@ export type ItemInput = Pick<Item, 'name' | 'quantity' | 'note' | 'photo_path'>;
 const messages: Record<string, string> = {
   list_closed: 'Esta compra ya la ha terminado alguien.',
   cannot_undo: 'Ya no se puede deshacer.',
+  not_invited: 'Necesitas una invitación para usar la app.',
   invalid_code: 'El enlace de invitación no es válido.',
 };
 
@@ -36,6 +37,9 @@ async function unwrap<T>(query: PromiseLike<{ data: unknown; error: { message: s
 }
 
 export const getGroups = () => unwrap<Group[]>(supabase.from('groups').select().order('created_at'));
+/** Whether the user ever joined with an invitation; without one they cannot create groups. */
+export const getInvited = (userId: string) =>
+  unwrap<{ invited: boolean } | null>(supabase.from('profiles').select('invited').eq('id', userId).maybeSingle());
 export const createGroup = (group_name: string) => unwrap<string>(supabase.rpc('create_group', { group_name }));
 export const joinGroup = (code: string) => unwrap<string>(supabase.rpc('join_group', { code }));
 

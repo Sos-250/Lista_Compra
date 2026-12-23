@@ -26,7 +26,7 @@ const eve = '00000000-0000-0000-0000-00000000000e';
 test('schema, permissions and purchase flow', async () => {
   const db = new PGlite();
   await db.exec(stubs);
-  for (const file of ['schema.sql', '002_salir_renombrar_borrar.sql']) {
+  for (const file of ['schema.sql', '002_salir_renombrar_borrar.sql', '003_solo_con_invitacion.sql']) {
     await db.exec(readFileSync(new URL(`../supabase/${file}`, import.meta.url), 'utf8'));
   }
   for (const [id, name] of [[ana, 'Ana'], [bea, 'Bea'], [eve, 'Eve']]) {
@@ -39,6 +39,10 @@ test('schema, permissions and purchase flow', async () => {
   };
   const one = async (...args) => Object.values((await as(...args)).rows[0])[0];
 
+  // Signing in is not enough: an invitation is needed. Ana stands for the owner.
+  await assert.rejects(as(ana, "select create_group('Casa')"), /not_invited/);
+  await db.exec('reset role');
+  await db.query('update profiles set invited = true where id = $1', [ana]);
   const group = await one(ana, "select create_group('Casa')");
   const code = await one(ana, 'select invite_code from groups');
   const list = await one(ana, 'select id from lists');
@@ -55,7 +59,10 @@ test('schema, permissions and purchase flow', async () => {
   await assert.rejects(as(null, "select create_group('x')"), /permission denied/);
   assert.equal(await one(null, 'select ping()'), 1);
 
+  await assert.rejects(as(eve, 'update profiles set invited = true'), /permission denied/);
+  await assert.rejects(as(eve, "select create_group('x')"), /not_invited/);
   await as(bea, 'select join_group($1)', [code]);
+  assert.equal(await one(bea, 'select invited from profiles where id = $1', [bea]), true);
   await as(bea, "insert into storage.objects values ('photos', $1)", [`${group}/a.jpg`]);
   assert.equal((await as(bea, 'select * from profiles')).rows.length, 2);
 

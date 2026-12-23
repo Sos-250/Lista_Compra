@@ -1,5 +1,6 @@
 // Lets the web app open without signal. Data and photos are cached by the app itself.
-const CACHE = 'app';
+const CACHE = 'lista-compra';
+const HOME = new URL('./', self.location).pathname;
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
@@ -7,10 +8,10 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     (async () => {
       const cache = await caches.open(CACHE);
-      const page = await fetch('/', { cache: 'no-cache' });
+      const page = await fetch(HOME, { cache: 'no-cache' });
       const html = await page.clone().text();
-      await cache.put('/', page);
-      await cache.addAll([...html.matchAll(/src="(\/_expo\/[^"]+)"/g)].map((m) => m[1]));
+      await cache.put(HOME, page);
+      await cache.addAll([...html.matchAll(/src="([^"]*\/_expo\/[^"]+)"/g)].map((m) => m[1]));
     })(),
   );
 });
@@ -31,10 +32,10 @@ self.addEventListener('fetch', (event) => {
     // Newest version when online, saved copy otherwise.
     event.respondWith(
       fetch(request)
-        .then((r) => save('/', r))
-        .catch(() => caches.match('/')),
+        .then((r) => save(HOME, r))
+        .catch(() => caches.match(HOME)),
     );
-  } else if (url.pathname.startsWith('/_expo/') || url.pathname.startsWith('/assets/')) {
+  } else if (/\/(_expo|assets)\//.test(url.pathname)) {
     // These file names change with their content.
     event.respondWith(caches.match(request).then((hit) => hit ?? fetch(request).then((r) => save(request, r))));
   }
