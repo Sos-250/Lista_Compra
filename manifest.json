@@ -1,0 +1,9 @@
+{
+  "name": "Lista de la compra",
+  "short_name": "Compra",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#735D39",
+  "theme_color": "#735D39",
+  "icons": [{ "src": "icon.png", "sizes": "1024x1024", "type": "image/png" }]
+}
