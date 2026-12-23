@@ -1,19 +1,13 @@
 // Lets the web app open without signal. Data and photos are cached by the app itself.
 const CACHE = 'lista-compra';
+// Filled in by scripts/build-web.mjs with every script and font.
+const FILES = [];
 const HOME = new URL('./', self.location).pathname;
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
-  // Cache the page and its scripts now: they loaded before this worker existed.
-  event.waitUntil(
-    (async () => {
-      const cache = await caches.open(CACHE);
-      const page = await fetch(HOME, { cache: 'no-cache' });
-      const html = await page.clone().text();
-      await cache.put(HOME, page);
-      await cache.addAll([...html.matchAll(/src="([^"]*\/_expo\/[^"]+)"/g)].map((m) => m[1]));
-    })(),
-  );
+  // Cache everything now, including screens that have not been opened yet.
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll([HOME, ...FILES.map((f) => HOME + f)])));
 });
 
 self.addEventListener('activate', (event) => event.waitUntil(self.clients.claim()));
@@ -27,6 +21,8 @@ self.addEventListener('fetch', (event) => {
     if (response.ok) await (await caches.open(CACHE)).put(key, response.clone());
     return response;
   };
+
+  if (url.pathname.endsWith('.html')) return; // privacy page
 
   if (request.mode === 'navigate') {
     // Newest version when online, saved copy otherwise.
